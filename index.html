@@ -16,6 +16,20 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         body { font-family: 'Inter', sans-serif; }
+
+        /* 跑馬燈動畫定義 */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -24,7 +38,7 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        // 簡單的圖示組件 (使用 Lucide)
+        // 圖示組件
         const Icon = ({ name, className }) => {
             useEffect(() => {
                 if (window.lucide) {
@@ -35,6 +49,14 @@
         };
 
         const App = () => {
+            // 公告內容陣列
+            const notices = [
+                "【安全公告】本平台僅提供官方跳轉服務，絕不會索取您的遊戲密碼，請提高警覺避免詐騙。",
+                "【更新】蛋仔派對最新賽季儲值優惠已上線，歡迎前往官方通道查看細節。",
+                "【維護】預計於下週日凌晨 02:00 進行系統維護，期間跳轉服務可能出現短暫延遲。",
+                "【提醒】若儲值後未立即到帳，請優先確認角色 ID 是否正確並聯繫該遊戲官方客服。"
+            ];
+
             const gameLinks = [
                 {
                     id: 'heartopia',
@@ -64,8 +86,23 @@
 
             return (
                 <div className="min-h-screen flex flex-col">
-                    {/* 頂部導覽列 */}
-                    <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
+                    {/* 1. 專業跑馬燈公告欄 */}
+                    <div className="bg-slate-900 text-slate-300 py-2 overflow-hidden border-b border-white/10">
+                        <div className="max-w-6xl mx-auto px-6 flex items-center">
+                            <div className="flex items-center gap-2 bg-slate-800 px-3 py-0.5 rounded text-[10px] font-bold text-blue-400 z-10 shrink-0 border border-blue-900/50">
+                                <Icon name="megaphone" className="w-3 h-3" />
+                                重要公告
+                            </div>
+                            <div className="flex-1 relative overflow-hidden h-5 ml-4">
+                                <div className="animate-marquee whitespace-nowrap absolute text-xs font-medium tracking-wide">
+                                    {notices.join("　　|　　")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 2. 頂部導覽列 */}
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
                         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
                             <div className="flex items-center gap-8">
                                 <div className="flex items-center gap-2">
@@ -78,27 +115,27 @@
                                 </nav>
                             </div>
                             <div className="flex items-center gap-4">
-                                <div className="flex items-center gap-1.5 text-[10px] md:text-xs bg-slate-100 px-3 py-1.5 rounded-full text-slate-600 font-medium">
+                                <div className="flex items-center gap-1.5 text-[10px] md:text-xs bg-slate-100 px-3 py-1.5 rounded-full text-slate-600 font-medium border border-slate-200">
                                     <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-                                    系統服務正常
+                                    服務在線
                                 </div>
                             </div>
                         </div>
                     </header>
 
                     <main className="max-w-6xl mx-auto px-6 py-12 md:py-20 flex-grow">
-                        {/* 標題區塊 */}
+                        {/* 英雄區塊 */}
                         <div className="mb-16">
                             <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
                                 官方授權支付門戶
                             </h1>
                             <p className="text-slate-500 max-w-2xl leading-relaxed text-sm md:text-base">
-                                為廣大玩家提供多平台遊戲的官方儲值跳轉服務。我們與各遊戲商緊密對接，確保每一筆交易都通過官方加密通道執行，保障您的帳戶資金安全。
+                                為廣大玩家提供多平台遊戲的官方儲值跳轉服務。我們確保每一筆交易都通過官方加密通道執行，保障您的帳戶資金安全。
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                            {/* 左側：遊戲列表 */}
+                            {/* 遊戲列表 */}
                             <div className="lg:col-span-8 space-y-6">
                                 <div className="flex items-center gap-2 mb-6 text-slate-400">
                                     <Icon name="layout-grid" className="w-4 h-4" />
@@ -127,44 +164,44 @@
                                         </div>
 
                                         <div className="flex items-center gap-4 w-full md:w-auto mt-4 md:mt-0">
-                                            <button className="flex-1 md:flex-none px-6 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
-                                                前往結算 <Icon name="chevron-right" className="w-4 h-4" />
+                                            <button className="flex-1 md:flex-none px-6 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group-hover:px-8 transition-all">
+                                                前往儲值 <Icon name="chevron-right" className="w-4 h-4" />
                                             </button>
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            {/* 右側：側邊資訊區 */}
+                            {/* 側邊資訊 */}
                             <div className="lg:col-span-4 space-y-8">
-                                <div className="bg-slate-900 rounded-2xl p-8 text-white">
-                                    <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+                                <div className="bg-slate-900 rounded-2xl p-8 text-white shadow-xl shadow-slate-200">
+                                    <h3 className="text-lg font-bold mb-6 flex items-center gap-2 text-white">
                                         <Icon name="shield-check" className="w-5 h-5 text-emerald-400" /> 安全服務承諾
                                     </h3>
-                                    <ul className="space-y-6">
+                                    <ul className="space-y-6 text-slate-400">
                                         <li className="flex gap-4">
-                                            <Icon name="lock" className="w-5 h-5 text-slate-500 shrink-0 mt-1" />
+                                            <Icon name="lock" className="w-5 h-5 shrink-0 mt-1" />
                                             <div>
-                                                <h4 className="text-sm font-bold mb-1">全程加密傳輸</h4>
-                                                <p className="text-xs text-slate-400 leading-relaxed">採用官方加密技術，確保跳轉過程不洩漏個人資訊。</p>
+                                                <h4 className="text-sm font-bold mb-1 text-slate-100">全程加密傳輸</h4>
+                                                <p className="text-[11px] leading-relaxed">採用官方加密技術，確保交易跳轉過程不洩漏個人資訊。</p>
                                             </div>
                                         </li>
                                         <li className="flex gap-4">
-                                            <Icon name="circle-check-big" className="w-5 h-5 text-slate-500 shrink-0 mt-1" />
+                                            <Icon name="circle-check-big" className="w-5 h-5 shrink-0 mt-1" />
                                             <div>
-                                                <h4 className="text-sm font-bold mb-1">100% 官方直營</h4>
-                                                <p className="text-xs text-slate-400 leading-relaxed">連結直達廠商官方頁面，絕無第三方代充風險。</p>
+                                                <h4 className="text-sm font-bold mb-1 text-slate-100">官方授權跳轉</h4>
+                                                <p className="text-[11px] leading-relaxed">連結直達官方頁面，絕無第三方代充風險。</p>
                                             </div>
                                         </li>
                                     </ul>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-4">
-                                    <button className="p-4 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors text-center group">
+                                    <button className="p-4 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors text-center group shadow-sm">
                                         <Icon name="history" className="w-6 h-6 mx-auto mb-2 text-slate-400 group-hover:text-slate-900" />
                                         <span className="text-xs font-bold text-slate-600">儲值紀錄</span>
                                     </button>
-                                    <button className="p-4 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors text-center group">
+                                    <button className="p-4 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors text-center group shadow-sm">
                                         <Icon name="headset" className="w-6 h-6 mx-auto mb-2 text-slate-400 group-hover:text-slate-900" />
                                         <span className="text-xs font-bold text-slate-600">聯繫客服</span>
                                     </button>
